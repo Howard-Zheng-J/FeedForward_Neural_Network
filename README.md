@@ -1,7 +1,7 @@
 # FeedForward_Neural_Network
 A configurable Feed Forward Neural Network built in C++ with backpropagation, sigmoidal activation, and benchmarking using 10 UCI Datasets. 
 
----
+
 # Data Structure
 The Neural Network itself is made out of several 2D vectors and a single 3D Vector. 
 - activations (2D Vector of Floats): The 2D Vector representing the outputs of each neuron of each layer. The first and last vectors represent the inputs from the dataset and the resulting output of the Neural Network based off the input.
@@ -9,7 +9,7 @@ The Neural Network itself is made out of several 2D vectors and a single 3D Vect
 - errors (2D Vector of Floats): Represents the error of each neuron, the final vector represents how far the results are from the actual expected outputs. With each vector before it represents how much each neuron contributed to the error of the final result.
 - weights (3D Vector of Floats): Represents the connection between each layer indexed as weights[i][j][k]. i is the layer being transitions from, j is the layer receiving (i+1), and k is the current neuron from layer i. The number of layers similar to bias is actually layers-1 because the input layer do to similar reasoning. 
 
----
+
 # Key Features
 ### Neural Network Creation and Training(`Neural_Network.cpp`):
 - **Initialization (`init`)**: Creates the neural network based off the parameters given by the Topology (Vector of ints). Resizing all of the vectors as mentioned in the Data Structure section. The first and last integers of the vector Topology represents the number of neurons for the input and output layer respectively and every layer in between is a hidden layer. Biases, errors, and activations were initialized to 0, while the weights were numbers selected randomly from a range based off the topology between layers.
@@ -24,7 +24,7 @@ The Neural Network itself is made out of several 2D vectors and a single 3D Vect
 ### Preprocessor ('preprocessor.cpp'): 
 Includes 10 dedicated preprocessors which encodes the classification of each output in one hot encoding, and splits the data for 70% training and 30% testing. 
 
----
+
 # Project Structure:
 
 ```text
