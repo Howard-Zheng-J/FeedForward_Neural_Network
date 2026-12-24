@@ -61,7 +61,7 @@ StageMetrics measureStage(const std::string& stageName,std::ofstream& outfile, F
 int main(){
     std::string filename = "Dry_Bean_Dataset.csv";
     int input,output;
-    std::ofstream result("Time&MemoryUsage_Optimized_Experiment_Learningstep.txt");
+    std::ofstream result("Time&MemoryUsage.txt");
     std:: vector<std::vector<float>> training_data, training_target, testing_data, testing_target;
 
     validation();
