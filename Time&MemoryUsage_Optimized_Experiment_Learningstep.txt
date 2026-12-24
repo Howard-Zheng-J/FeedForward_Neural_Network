@@ -1,0 +1,69 @@
+Stage 1: Encoding/Preprocessing : 115673 usec | Peak Memory: 4394500 Bytes | Net Memory: 2235252 Bytes
+
+======Number of Hidden Neurons: 9======
+Stage 2 : Initialization: 58 usec | Peak Memory: 1772 Bytes | Net Memory: 1772 Bytes
+Stage 3: Training: 3959192 usec | Peak Memory: 0 Bytes | Net Memory: 0 Bytes
+Stage 4: Prediction: 7509 usec | Peak Memory: 0 Bytes | Net Memory: 0 Bytes
+Attempt 0 Percent Correct: 91.5748
+Total Time: 3966759
+======Double Hidden Layer======
+Stage 2 : Initialization: 75 usec | Peak Memory: 1068 Bytes | Net Memory: 1068 Bytes
+Stage 3: Training: 5709717 usec | Peak Memory: 0 Bytes | Net Memory: 0 Bytes
+Stage 4: Prediction: 10249 usec | Peak Memory: 0 Bytes | Net Memory: 0 Bytes
+Attempt 0 Percent Correct: 91.2809
+Total Time: 5720041
+
+======Number of Hidden Neurons: 9======
+Stage 2 : Initialization: 58 usec | Peak Memory: 1772 Bytes | Net Memory: 1772 Bytes
+Stage 3: Training: 4381295 usec | Peak Memory: 0 Bytes | Net Memory: 0 Bytes
+Stage 4: Prediction: 10468 usec | Peak Memory: 0 Bytes | Net Memory: 0 Bytes
+Attempt 1 Percent Correct: 91.3299
+Total Time: 4391821
+======Double Hidden Layer======
+Stage 2 : Initialization: 75 usec | Peak Memory: 1068 Bytes | Net Memory: 1068 Bytes
+Stage 3: Training: 5921005 usec | Peak Memory: 0 Bytes | Net Memory: 0 Bytes
+Stage 4: Prediction: 11736 usec | Peak Memory: 0 Bytes | Net Memory: 0 Bytes
+Attempt 1 Percent Correct: 90.938
+Total Time: 5932816
+
+======Number of Hidden Neurons: 9======
+Stage 2 : Initialization: 79 usec | Peak Memory: 1772 Bytes | Net Memory: 1772 Bytes
+Stage 3: Training: 3755003 usec | Peak Memory: 0 Bytes | Net Memory: 0 Bytes
+Stage 4: Prediction: 7646 usec | Peak Memory: 0 Bytes | Net Memory: 0 Bytes
+Attempt 2 Percent Correct: 91.4524
+Total Time: 3762728
+======Double Hidden Layer======
+Stage 2 : Initialization: 130 usec | Peak Memory: 1068 Bytes | Net Memory: 1068 Bytes
+Stage 3: Training: 6188187 usec | Peak Memory: 0 Bytes | Net Memory: 0 Bytes
+Stage 4: Prediction: 14067 usec | Peak Memory: 0 Bytes | Net Memory: 0 Bytes
+Attempt 2 Percent Correct: 90.3012
+Total Time: 6202384
+
+======Number of Hidden Neurons: 9======
+Stage 2 : Initialization: 72 usec | Peak Memory: 1772 Bytes | Net Memory: 1772 Bytes
+Stage 3: Training: 4117667 usec | Peak Memory: 0 Bytes | Net Memory: 0 Bytes
+Stage 4: Prediction: 7780 usec | Peak Memory: 0 Bytes | Net Memory: 0 Bytes
+Attempt 3 Percent Correct: 91.4279
+Total Time: 4125519
+======Double Hidden Layer======
+Stage 2 : Initialization: 68 usec | Peak Memory: 1068 Bytes | Net Memory: 1068 Bytes
+Stage 3: Training: 5868719 usec | Peak Memory: 0 Bytes | Net Memory: 0 Bytes
+Stage 4: Prediction: 10559 usec | Peak Memory: 0 Bytes | Net Memory: 0 Bytes
+Attempt 3 Percent Correct: 91.036
+Total Time: 5879346
+
+======Number of Hidden Neurons: 9======
+Stage 2 : Initialization: 57 usec | Peak Memory: 1772 Bytes | Net Memory: 1772 Bytes
+Stage 3: Training: 4117556 usec | Peak Memory: 0 Bytes | Net Memory: 0 Bytes
+Stage 4: Prediction: 9072 usec | Peak Memory: 0 Bytes | Net Memory: 0 Bytes
+Attempt 4 Percent Correct: 91.5258
+Total Time: 4126685
+======Double Hidden Layer======
+Stage 2 : Initialization: 78 usec | Peak Memory: 1068 Bytes | Net Memory: 1068 Bytes
+Stage 3: Training: 6742589 usec | Peak Memory: 0 Bytes | Net Memory: 0 Bytes
+Stage 4: Prediction: 10708 usec | Peak Memory: 0 Bytes | Net Memory: 0 Bytes
+Attempt 4 Percent Correct: 90.3747
+Total Time: 6753375
+
+Average Accuracy Single Layer: 91.4622
+Average Accuracy Double Layer: 90.7862

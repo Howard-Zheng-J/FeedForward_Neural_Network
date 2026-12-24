@@ -4,8 +4,9 @@
 #include <chrono>
 #include <cstdlib>
 #include <malloc.h>
-#include "preprocessor.hpp"
-#include "Neural_Network.hpp"
+#include <limits>
+#include "preprocessor/preprocessor.hpp"
+#include "Neural_Network/Neural_Network.hpp"
 
 
 size_t current_bytes =0;                                    //global variable representing the current # of bytes    
@@ -65,18 +66,59 @@ int main(){
 
     validation();
 
-
-    float learning_step=0.1f;
-    float error_threshold=0.03f;
+    int attempts;
+    float learning_step;
+    float total_accuracy_single=  0.0f;
+    float total_accuracy_double = 0.0f;
+    float error_threshold;
     float accuracy;
-    int epoch = 40;
+    int epoch;
 
-    int num_of_hidden_neurons = 4;
+    int num_of_hidden_neurons;
+
+    std::cout << "Enter number of loops to run: ";
+    while(!(std::cin >> attempts) || attempts <= 0){
+        std::cout<<"Invalid input, please input an integer number\n";
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); 
+    }
+
+    std::cout << "Enter number of neurons for hidden layer: ";
+    while(!(std::cin >> num_of_hidden_neurons) || num_of_hidden_neurons <= 0){
+        std::cout<<"Invalid input, please input an integer number\n";
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); 
+    }
+
+    std::cout << "Enter number of loops for training: ";
+    while(!(std::cin >> epoch) || epoch <= 0){
+        std::cout<<"Invalid input, please input a integer number\n";
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); 
+    }
+
+    std::cout << "Enter learning step (decimal number): ";
+    while(!(std::cin >> learning_step) || learning_step <= 0.0f){
+        std::cout<<"Invalid input, please input a decimal number\n";
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); 
+    }
+
+    std::cout << "Enter error threshold (decimal number): ";
+    while(!(std::cin >> error_threshold) || error_threshold <= 0.0f){
+        std::cout<<"Invalid input, please input a decimal number\n";
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); 
+    }
+
+    std::cout << "Running...\n" << std::endl;
+
+
     StageMetrics s1 =measureStage("Stage 1: Encoding/Preprocessing ",result,[&](){
         preprocess_dry_bean(training_data,training_target,testing_data,testing_target,filename,input,output);
     });
 
-    for(int i = 0; i < 1; i++){
+    for(int i = 0; i < attempts; i++){
         std:: vector<std::vector<float>> activations, biases, errors;
         std::vector<std::vector<std::vector<float>>> weights;
     
@@ -96,30 +138,23 @@ int main(){
 
 
         StageMetrics s3 = measureStage("Stage 4: Prediction",result,[&](){
-        for(int i = 0; i < testing_data.size(); i++){
-            int predicted = predict(testing_data[i],activations,weights,biases);
-            if(testing_target[i][predicted] != 1){
-                int actual;
-                for(int j = 0; j<testing_target.size(); j++){
-                    if(testing_target[i][j] == 1){
-                        actual = j;
-                        break;
-                    }
+            for(int j = 0; j < testing_data.size(); j++){
+                int predicted = predict(testing_data[j],activations,weights,biases);
+                if(testing_target[j][predicted] != 1){
+                    incorrect++;
                 }
-                incorrect++;
-            }
 
-            else{
-                correct++;
+                else{
+                    correct++;
+                }
             }
-        }
         });
 
         accuracy = correct*100.0 / (incorrect+correct);
-        result<< "Percent Correct: "<< accuracy <<std::endl;
+        total_accuracy_single += accuracy;
+        result<<"Attempt "<< i << " Percent Correct: "<< accuracy <<std::endl;
         result<< "Total Time: "<<s1_5.duration_usec + s2.duration_usec + s3.duration_usec <<std::endl;
         topology = {input,num_of_hidden_neurons,num_of_hidden_neurons,output};
-
         result << "======Double Hidden Layer======\n";
 
         StageMetrics double_2 =measureStage("Stage 2 : Initialization",result,[&](){
@@ -134,35 +169,30 @@ int main(){
 
 
         StageMetrics double_4 = measureStage("Stage 4: Prediction",result,[&](){
-        for(int i = 0; i < testing_data.size(); i++){
-            int predicted = predict(testing_data[i],activations,weights,biases);
-            if(testing_target[i][predicted] != 1){
-                int actual;
-                for(int j = 0; j<testing_target.size(); j++){
-                    if(testing_target[i][j] == 1){
-                        actual = j;
-                        break;
-                    }
+            for(int j = 0; j < testing_data.size(); j++){
+                int predicted = predict(testing_data[j],activations,weights,biases);
+                if(testing_target[j][predicted] != 1){
+                    incorrect++;
                 }
-                incorrect++;
-            }
 
-            else{
-                correct++;
+                else{
+                    correct++;
+                }
             }
-        }
         });
 
-        num_of_hidden_neurons +=4;
         accuracy = correct*100.0 / (incorrect+correct);
-        result<< "Percent Correct: "<< accuracy <<std::endl;
+        total_accuracy_double += accuracy;
+        result<<"Attempt " << i << " Percent Correct: "<< accuracy <<std::endl;
         result<< "Total Time: "<<double_2.duration_usec + double_3.duration_usec + double_4.duration_usec <<std::endl;
 
     }
-    
+    result << "\nAverage Accuracy Single Layer: " << total_accuracy_single/attempts << "\n";
+    result << "Average Accuracy Double Layer: " << total_accuracy_double/attempts <<"\n";
+
+
     result.close();
-
-
+    std::cout<< "Done." << std::endl;
 
     return 0;
 
