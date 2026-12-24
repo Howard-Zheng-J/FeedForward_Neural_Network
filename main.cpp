@@ -4,8 +4,8 @@
 #include <chrono>
 #include <cstdlib>
 #include <malloc.h>
-#include "preprocessor.hpp"
-#include "Neural_Network.hpp"
+#include "preprocessor/preprocessor.hpp"
+#include "Neural_Network/Neural_Network.hpp"
 
 
 size_t current_bytes =0;                                    //global variable representing the current # of bytes    
