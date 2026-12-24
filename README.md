@@ -42,6 +42,30 @@ Includes 10 dedicated preprocessors which encodes the classification of each out
 ```
 
 # How to run program
+In main.cpp set the string filename into the filename of the dataset you're using from available datasets.
+> **Example:** For the Dry Bean Dataset
+
+```cpp
+std::string filename = "Dry_Bean_Dataset.csv";
+```
+Then in main.cpp, change the preprocessor to being the corresponding one in Stage 1 (line 117)
+> **Example:** For the Dry Bean Dataset
+
+```cpp
+ StageMetrics s1 =measureStage("Stage 1: Encoding/Preprocessing ",result,[&](){
+        preprocess_dry_bean(training_data,training_target,testing_data,testing_target,filename,input,output);
+    });
+```
+Then enter this compilation line into the terminal, of your IDE.
 ```bash
 g++ main.cpp Neural_Network/Neural_Network.cpp preprocessor/preprocessor.cpp -o nn
 ```
+Then run the executable
+```bash
+./nn
+```
+Once it's run, it will prompt you to enter in the parameters related to the neural network(# of neurons, # of epochs, etc.)
+When the neural network is done classifying, the final summary page with the accuracy results, times, and memory usage are located in the text file Time&MemoryUsage.txt which is made by the program. 
+
+> **Note:** Peak memory tracking in `main.cpp` uses `_msize` (`<malloc.h>`), which targets **Windows (MSVC or MinGW)**
+
