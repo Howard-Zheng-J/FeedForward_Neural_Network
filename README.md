@@ -4,10 +4,10 @@ A configurable Feed Forward Neural Network built in C++ with backpropagation, si
 
 # Data Structure
 The Neural Network itself is made out of several 2D vectors and a single 3D Vector. 
-- activations (2D Vector of Floats): The 2D Vector representing the outputs of each neuron of each layer. The first and last vectors represent the inputs from the dataset and the resulting output of the Neural Network based off the input.
-- biases (2D Vector of Floats): Represents the biases of each neuron of each layer, starting from the layer after the input layer to the output layer. As the input layer doesn't have any biases as it's supposed to represent the raw input, this causes this 2D vector to have 1 less layer than the actual number of layers.
-- errors (2D Vector of Floats): Represents the error of each neuron, the final vector represents how far the results are from the actual expected outputs. With each vector before it represents how much each neuron contributed to the error of the final result.
-- weights (3D Vector of Floats): Represents the connection between each layer indexed as weights[i][j][k]. i is the layer being transitions from, j is the layer receiving (i+1), and k is the current neuron from layer i. The number of layers similar to bias is actually layers-1 because the input layer do to similar reasoning. 
+- **activations (2D Vector of Floats)**: The 2D Vector representing the outputs of each neuron of each layer. The first and last vectors represent the inputs from the dataset and the resulting output of the Neural Network based off the input.
+- **biases (2D Vector of Floats)**: Represents the biases of each neuron of each layer, starting from the layer after the input layer to the output layer. As the input layer doesn't have any biases as it's supposed to represent the raw input, this causes this 2D vector to have 1 less layer than the actual number of layers.
+- **errors (2D Vector of Floats)**: Represents the error of each neuron, the final vector represents how far the results are from the actual expected outputs. With each vector before it represents how much each neuron contributed to the error of the final result.
+- **weights (3D Vector of Floats)**: Represents the connection between each layer indexed as weights[i][j][k]. i is the layer being transitions from, j is the layer receiving (i+1), and k is the current neuron from layer i. The number of layers similar to bias is actually layers-1 because the input layer do to similar reasoning. 
 
 
 # Key Features
