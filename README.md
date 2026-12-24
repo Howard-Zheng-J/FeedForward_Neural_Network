@@ -41,6 +41,23 @@ Includes 10 dedicated preprocessors which encodes the classification of each out
 
 ```
 
+# Supported UCI Datasets
+
+| Dataset | Preprocessing Function | Handling | Links |
+| :--- | :--- | :--- | :--- |
+| **Poker Hand** | `preprocess_telescope_poker()` | 10 features, 1,025,010 instances; no header skipped, one-hot encoding, 70/30 split, train-only min-max normalization clamped to `[0, 1]` | [UCI Link](<[URL](https://archive.ics.uci.edu/dataset/158/poker+hand)>) |
+| **Iris** | `preprocess_iris_banknote()` | 4 features, 150 instances; one-hot encoding, 70/30 split, train-only min-max normalization clamped to `[0, 1]` | [UCI Link](<[URL](https://archive.ics.uci.edu/dataset/53/iris)>) |
+| **Dry Bean** | `preprocess_dry_bean()` | 16 features, 13,611 instances; skips CSV header, one-hot encoding, 70/30 split, train-only min-max normalization clamped to `[0, 1]` | [UCI Link](<[URL](https://archive.ics.uci.edu/dataset/602/dry+bean+dataset)>) |
+| **Sepsis Survival Minimal Clinical Records** | `preprocess_sepsis()` | 3 features, 110,341 instances; one-hot encoding, 70/30 split, train-only min-max normalization clamped to `[0, 1]` | [UCI Link](<[URL](https://archive.ics.uci.edu/dataset/827/sepsis+survival+minimal+clinical+records)>) |
+| **MAGIC Gamma Telescope** | `preprocess_telescope_poker()` | 10 features, 19,020 instances; no header skipped, one-hot encoding, 70/30 split, train-only min-max normalization clamped to `[0, 1]` | [UCI Link](<[URL](https://archive.ics.uci.edu/dataset/159/magic+gamma+telescope)>) |
+| **Banknote Authentication** | `preprocess_iris_banknote()` | 4 features, 1,372 instances; one-hot encoding, 70/30 split, train-only min-max normalization clamped to `[0, 1]` | [UCI Link](<[URL](https://archive.ics.uci.edu/dataset/267/banknote+authentication)>) |
+| **Optical Recognition of Handwritten Digits** | `preprocess_optical()` | 64 features, 5,620 instances (3,823 used); one-hot encoding, 70/30 split, train-only min-max normalization clamped to `[0, 1]` | [UCI Link](<[URL](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits)>) |
+| **Page Blocks Classification** | `preprocess_Page_Blocks()` | 10 features, 5,473 instances; one-hot encoding, 70/30 split, train-only min-max normalization clamped to `[0, 1]` | [UCI Link](<[URL](https://archive.ics.uci.edu/dataset/78/page+blocks+classification)>) |
+| **Letter Recognition** | `preprocess_letter()` | 16 features, 20,000 instances; one-hot encoding, 70/30 split, train-only min-max normalization clamped to `[0, 1]` | [UCI Link](<[URL](https://archive.ics.uci.edu/dataset/59/letter+recognition)>) |
+| **Skin Segmentation** | `preprocess_segmentation()` | 3 features, 245,057 instances; one-hot encoding, 70/30 split, train-only min-max normalization clamped to `[0, 1]` | [UCI Link](<[URL](https://archive.ics.uci.edu/dataset/229/skin+segmentation)>) |
+
+
+
 # How to run program
 In main.cpp set the string filename into the filename of the dataset you're using from available datasets.
 > **Example:** For the Dry Bean Dataset
