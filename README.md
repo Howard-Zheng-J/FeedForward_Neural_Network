@@ -41,6 +41,7 @@ Includes 10 dedicated preprocessors which encodes the classification of each out
 
 ```
 
+# How to run program
 ```bash
 g++ main.cpp Neural_Network/Neural_Network.cpp preprocessor/preprocessor.cpp -o nn
 ```
