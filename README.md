@@ -25,9 +25,8 @@ The Neural Network itself is made out of several 2D vectors and a single 3D Vect
 Includes 10 dedicated preprocessors which encodes the classification of each output in one hot encoding, and splits the data for 70% training and 30% testing. 
 
 
-# Project Structure:
-
 # Project Structure
+
 
 ```text
 .
