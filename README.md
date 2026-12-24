@@ -27,14 +27,17 @@ Includes 10 dedicated preprocessors which encodes the classification of each out
 
 # Project Structure:
 
+# Project Structure
+
 ```text
 .
-├── src/
-│   ├── main.cpp
-│   ├── Neural_Network.hpp
+├── Neural_Network/
 │   ├── Neural_Network.cpp
-│   ├── preprocessor.hpp
-│   └── preprocessor.cpp
+│   └── Neural_Network.hpp
+├── preprocessor/
+│   ├── preprocessor.cpp
+│   └── preprocessor.hpp
+├── main.cpp
 └── README.md
 
 ```
